@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Fixed Allowance Form</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+    :root {
+        --ink-black: #111;
+        --print-red: #c92a2a;
+        --border-color: #333;
+    }
+    
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    body {
+        background-color: #525659;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        margin: 0;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        line-height: 1.3;
+        color: var(--ink-black);
+    }
+
+    .page {
+        background: white;
+        width: 210mm;
+        height: 296mm; 
+        padding: 5mm 15mm 15mm 15mm; 
+        box-sizing: border-box;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        position: relative;
+        overflow: hidden; 
+    }
+
+    @media print {
+        body {
+            background-color: transparent;
+            padding: 0;
+        }
+        .page {
+            box-shadow: none;
+            padding: 5mm 15mm 15mm 15mm;
+            height: 297mm;
+        }
+        .no-print {
+            display: none !important;
+        }
+        .editable {
+            background-color: transparent !important;
+        }
+    }
+
+    .flex-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 5px;
+    }
+
+    .fill-line {
+        display: flex;
+        flex-grow: 1;
+        align-items: flex-end;
+    }
+
+    .dots {
+        flex-grow: 1;
+        border-bottom: 2px dotted var(--border-color);
+        margin: 0 4px;
+        margin-bottom: 3px;
+        min-width: 20px;
+        text-align: center;
+    }
+
+    .editable {
+        font-family: Arial, Helvetica, sans-serif !important;
+        outline: none;
+        cursor: text;
+        transition: background-color 0.2s;
+        color: #000;
+    }
+    .editable:hover, .editable:focus {
+        background-color: rgba(173, 216, 230, 0.4);
+    }
+    
+    .data-table td.editable {
+        text-align: center;
+    }
+    
+    .editable-text-left {
+        text-align: left !important;
+    }
+
+    .dashed-divider {
+        width: 100%;
+        border-top: 2px dashed var(--ink-black);
+        margin: 8px 0;
+    }
+
+    .text-center { text-align: center; }
+    .font-bold { font-weight: bold; }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid var(--border-color);
+        margin-bottom: 0;
+        table-layout: fixed;
+    }
+
+    .data-table th, .data-table td {
+        border: 1px solid var(--border-color);
+        padding: 3px 4px;
+        font-size: 12.5px;
+        vertical-align: middle;
+    }
+
+    .data-table th {
+        font-weight: normal;
+        text-align: center;
+    }
+
+    .num-col {
+        text-align: center;
+        border-right: 1px solid var(--border-color);
+    }
+    
+    .amt-col {
+        text-align: center;
+    }
+
+    .red-text {
+        color: var(--print-red);
+    }
+</style>
+</head>
+<body>
+
+<div class="no-print" style="margin-bottom: 15px;">
+    <button onclick="downloadPDF()" style="padding: 10px 20px; font-size: 15px; font-weight: bold; cursor: pointer; background-color: #d32f2f; color: white; border: none; border-radius: 4px; font-family: sans-serif; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+        ↓ Download as High-Quality PDF
+    </button>
+</div>
+
+<div class="page" id="form-document">
+    
+    <div class="flex-row">
+        <div class="fill-line" style="width: 100%;">
+            Below ₹<span class="dots editable" contenteditable="true" style="max-width: 150px;"></span>(Below Rupees<span class="dots editable" contenteditable="true"></span>)
+        </div>
+    </div>
+
+    <div class="text-center font-bold" style="margin-top: 4px; font-weight: normal; font-size: 14px;">
+        KERALA LEGISLATIVE ASSEMBLY
+    </div>
+    <div class="text-center font-bold" style="margin-top: 2px; margin-bottom: 8px; font-size: 13px;">
+        MONTHLY FIXED ALLOWANCE OF A MEMBER OF THE KERALA LEGISLATIVE ASSEMBLY
+    </div>
+
+    <div style="margin-bottom: 4px;">
+        Name of Treasury: Sub Treasury, Legislature Complex, Thiruvananthapuram
+    </div>
+    <div class="dashed-divider"></div>
+
+    <div class="flex-row">
+        <div class="fill-line" style="width: 65%;">Computer Sequence No./Token No. <span class="dots editable" contenteditable="true"></span></div>
+        <div class="fill-line" style="width: 30%;">Date<span class="dots editable auto-date" contenteditable="true"></span></div>
+    </div>
+    
+    <div class="flex-row">
+        <div class="fill-line" style="width: 45%;">Voucher No. <span class="dots editable" contenteditable="true"></span></div>
+        <div class="fill-line" style="width: 50%;">List of payment for<span class="dots editable" contenteditable="true"></span></div>
+    </div>
+
+    <div class="flex-row" style="margin: 8px 0;">
+        <div style="width: 42%; display: flex; border: 1px solid var(--border-color); height: 24px;">
+            <div style="width: 50%; border-right: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 12.5px;">SDO CODE</div>
+            <div style="width: 50%; display: flex; align-items: center; justify-content: center;" class="editable" contenteditable="true"></div>
+        </div>
+        <div style="width: 45%; border: 1px solid var(--border-color); height: 24px; display: flex; align-items: center; justify-content: center; font-size: 13px;">
+            DDO Code : 0109 67F 002
+        </div>
+    </div>
+
+    <div class="flex-row">
+        <div class="fill-line" style="width: 55%;">Name of Member<span class="dots editable" contenteditable="true"></span></div>
+        <div class="fill-line" style="width: 40%;">Constituency<span class="dots editable" contenteditable="true"></span></div>
+    </div>
+
+    <div class="dashed-divider"></div>
+
+    <div class="red-text" style="margin: 6px 0; line-height: 1.4; font-size: 13px;">
+        <div>Head of Account:</div>
+        <div style="margin-left: 45px;">2011-02—State/Union Territory Legislatures</div>
+        <div style="margin-left: 45px;">101—Legislative Assembly—99</div>
+        <div style="margin-left: 45px;">01—Salaries</div>
+        <div style="margin-left: 45px;">5—Other Allowance (Voted)</div>
+    </div>
+
+    <div class="flex-row" style="margin-top: 8px;">
+        <div class="fill-line" style="width: 100%;">
+            Received for the period from
+            <span id="date-start-dd" class="dots editable" contenteditable="true" style="max-width: 40px; margin-left: 8px;"></span>/
+            <span id="date-start-mm" class="dots editable" contenteditable="true" style="max-width: 40px;"></span>/
+            <span id="date-start-yyyy" class="dots editable" contenteditable="true" style="max-width: 50px;"></span> to 
+            <span id="date-end-dd" class="dots editable" contenteditable="true" style="max-width: 40px; margin-left: 8px;"></span>/
+            <span id="date-end-mm" class="dots editable" contenteditable="true" style="max-width: 40px;"></span>/
+            <span id="date-end-yyyy" class="dots editable" contenteditable="true" style="max-width: 50px;"></span>
+        </div>
+    </div>
+
+    <div class="dashed-divider"></div>
+    
+    <div class="text-center font-bold" style="margin: 8px 0; font-size: 12.5px;">ABSTRACT OF THE BILL</div>
+
+    <div style="display: flex; justify-content: space-between; gap: 15px;">
+        
+        <div style="width: 53%;">
+            <div class="font-bold" style="margin-bottom: 4px; font-size: 12.5px;">A. Dues</div>
+            <table class="data-table">
+                <colgroup>
+                    <col style="width: 25px;">
+                    <col>
+                    <col style="width: 80px;">
+                    <col style="width: 70px;">
+                </colgroup>
+                <tr>
+                    <th colspan="2"></th>
+                    <th>Monthly Rate<br>(₹)</th>
+                    <th class="amt-col">Amount<br>(₹)</th>
+                </tr>
+                <tr>
+                    <td colspan="2" style="padding-left: 8px;">Fixed Allowance</td>
+                    <td style="text-align: center;" class="editable" contenteditable="true">2,000</td>
+                    <td class="editable calc-a" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="padding-left: 8px;">Other Allowances</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="num-col">1</td>
+                    <td style="white-space: nowrap;">Constituency Allowance</td>
+                    <td style="text-align: center;" class="editable" contenteditable="true">25,000</td>
+                    <td class="editable calc-a" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td class="num-col">2</td>
+                    <td style="white-space: nowrap;">Telephone Allowance</td>
+                    <td style="text-align: center;" class="editable" contenteditable="true">11,000</td>
+                    <td class="editable calc-a" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td class="num-col">3</td>
+                    <td style="white-space: nowrap;">Information Allowance</td>
+                    <td style="text-align: center;" class="editable" contenteditable="true">4,000</td>
+                    <td class="editable calc-a" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td class="num-col">4</td>
+                    <td style="white-space: nowrap;">Sumptuary Allowance</td>
+                    <td style="text-align: center;" class="editable" contenteditable="true">8,000</td>
+                    <td class="editable calc-a" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center; padding: 3px;">Total (A)</td>
+                    <td style="text-align: center;" class="editable" contenteditable="true">50,000</td>
+                    <td id="total-a" class="editable" contenteditable="true"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="width: 44%;">
+            <div class="font-bold" style="margin-bottom: 4px; font-size: 12.5px;">B. Deductions</div>
+            <table class="data-table">
+                <colgroup>
+                    <col style="width: 25px;">
+                    <col>
+                    <col style="width: 70px;">
+                </colgroup>
+                <tr>
+                    <th colspan="2"></th>
+                    <th class="amt-col">Amount<br>(₹)</th>
+                </tr>
+                <tr>
+                    <td class="num-col">1</td>
+                    <td>Vehicle Advance</td>
+                    <td class="editable calc-b" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td class="num-col">2</td>
+                    <td>House Building Advance</td>
+                    <td class="editable calc-b" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td class="num-col">3</td>
+                    <td>Room Rent</td>
+                    <td class="editable calc-b" contenteditable="true"></td>
+                </tr>
+                <tr><td class="num-col">&nbsp;</td><td class="editable editable-text-left" contenteditable="true"></td><td class="editable calc-b" contenteditable="true"></td></tr>
+                <tr><td class="num-col">&nbsp;</td><td class="editable editable-text-left" contenteditable="true"></td><td class="editable calc-b" contenteditable="true"></td></tr>
+                <tr><td class="num-col">&nbsp;</td><td class="editable editable-text-left" contenteditable="true"></td><td class="editable calc-b" contenteditable="true"></td></tr>
+                <tr>
+                    <td colspan="2" style="text-align: center; padding: 3px;">Total (B)</td>
+                    <td id="total-b" class="editable" contenteditable="true"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-top: 8px;">
+        <div class="flex-row"><div class="fill-line" style="width: 45%;">Total A Gross<span id="total-a-gross" class="dots editable" contenteditable="true"></span></div></div>
+        <div class="flex-row"><div class="fill-line" style="width: 45%;">Total B<span id="total-b-summary" class="dots editable" contenteditable="true"></span></div></div>
+        <div class="flex-row">
+            <div class="fill-line" style="width: 45%;">Net Amount<span id="net-amount" class="dots editable" contenteditable="true"></span></div>
+            <div class="fill-line" style="width: 45%;">Received ₹<span id="received-amount" class="dots editable" contenteditable="true"></span></div>
+        </div>
+        <div class="flex-row" style="margin-top: 6px;"><div class="fill-line" style="width: 100%;">Rupees (in words)<span id="amount-words" class="dots editable" contenteditable="true" style="text-align: left; padding-left: 10px;"></span></div></div>
+    </div>
+
+    <div class="dashed-divider"></div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 8px; min-height: 50px;">
+        <div style="font-size: 13px; font-weight: bold;">Contents Received</div>
+        <div style="width: 45px; height: 50px; border: 1px solid var(--border-color); margin-right: 140px; margin-top: 2px;"></div>
+    </div>
+
+    <div class="flex-row" style="margin-top: 10px;">
+        <div class="fill-line" style="width: 100%;">Please pay the amount to Shri<span class="dots editable" contenteditable="true"></span>whose signature is attested.</div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+        <div style="width: 50%; display: flex;">
+            <div class="fill-line" style="width: 100%;">Signature of the Member<span class="dots editable" contenteditable="true"></span></div>
+        </div>
+    </div>
+
+    <div style="display: flex; margin-top: 8px;">
+        <div style="flex: 1; display: flex; padding-right: 40px;">
+            <div class="fill-line" style="width: 100%;">Signature<span class="dots editable" contenteditable="true"></span></div>
+        </div>
+        <div style="flex: 1; display: flex;">
+            <div class="fill-line" style="width: 100%;">Date<span class="dots editable auto-date" contenteditable="true" style="max-width: 180px;"></span></div>
+        </div>
+    </div>
+
+    <div class="text-center" style="margin: 12px 0 8px 0; font-size: 13px;">CERTIFICATE</div>
+    <div style="margin-bottom: 10px;">Certified that I am maintaining a Telephone at my residence.</div>
+    
+    <div style="display: flex;">
+        <div style="flex: 1;"></div>
+        <div style="flex: 1; display: flex;">
+            <div class="fill-line" style="width: 100%;">Signature<span class="dots editable" contenteditable="true" style="max-width: 180px;"></span></div>
+        </div>
+    </div>
+
+    <div class="dashed-divider"></div>
+
+    <div class="flex-row">
+        <div class="fill-line" style="width: 100%;">Pay Rupees <span id="pay-rupees" class="dots editable" contenteditable="true"></span></div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px;">
+        <div class="fill-line" style="width: 30%; margin-bottom: 0;">Date<span class="dots editable" contenteditable="true" style="max-width: 150px;"></span></div>
+        <div style="width: 30%; text-align: center; font-size: 13px;">Accountant</div>
+        <div style="width: 30%; text-align: right; font-size: 13px;">Treasury Officer</div>
+    </div>
+
+    <div style="text-align: right; margin-top: 8px; font-size: 12px;">
+        [P.T.O.
+    </div>
+
+</div>
+
+<script>
+    function parseINRCurrency(str) {
+        if (!str) return 0;
+        return parseInt(str.replace(/,/g, '').replace(/[^0-9]/g, '')) || 0;
+    }
+
+    function formatINRCurrency(num) {
+        if (num === 0) return '0';
+        return num.toLocaleString('en-IN');
+    }
+
+    function getWords(numPart) {
+        var a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+        var b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+        var num = Number(numPart);
+        if (num < 20) return a[num];
+        var tens = Math.floor(num / 10);
+        var ones = num % 10;
+        return b[tens] + (ones ? ' ' + a[ones] : '');
+    }
+
+    function numberToWords(num) {
+        if (num === 0) return 'Zero Only';
+        if ((num = num.toString()).length > 9) return 'Amount too large';
+        var n = ('000000000' + num).substr(-9).match(/^(\d{2})(\d{2})(\d{2})(\d{1})(\d{2})$/);
+        if (!n) return ''; 
+        var str = '';
+        if (n[1] != 0) str += getWords(n[1]) + ' Crore ';
+        if (n[2] != 0) str += getWords(n[2]) + ' Lakh ';
+        if (n[3] != 0) str += getWords(n[3]) + ' Thousand ';
+        if (n[4] != 0) str += getWords(n[4]) + ' Hundred ';
+        if (n[5] != 0) str += (str != '' ? 'and ' : '') + getWords(n[5]) + ' ';
+        return str.trim() + ' Only';
+    }
+
+    function updateCalculations() {
+        let hasEntry = false;
+        let totalA = 0;
+        document.querySelectorAll('.calc-a').forEach(el => {
+            let text = el.innerText.trim();
+            if (text !== '') {
+                hasEntry = true;
+                totalA += parseINRCurrency(text);
+            }
+        });
+        
+        let totalB = 0;
+        document.querySelectorAll('.calc-b').forEach(el => {
+            let text = el.innerText.trim();
+            if (text !== '') {
+                hasEntry = true;
+                totalB += parseINRCurrency(text);
+            }
+        });
+        
+        if (!hasEntry) {
+            document.getElementById('total-a').innerText = '';
+            document.getElementById('total-b').innerText = '';
+            document.getElementById('total-a-gross').innerText = '';
+            document.getElementById('total-b-summary').innerText = '';
+            document.getElementById('net-amount').innerText = '';
+            document.getElementById('received-amount').innerText = '';
+            document.getElementById('pay-rupees').innerText = '';
+            document.getElementById('amount-words').innerText = '';
+            return;
+        }
+
+        let netAmount = totalA - totalB;
+        if (netAmount < 0) netAmount = 0;
+        
+        document.getElementById('total-a').innerText = formatINRCurrency(totalA);
+        document.getElementById('total-b').innerText = formatINRCurrency(totalB);
+        
+        document.getElementById('total-a-gross').innerText = formatINRCurrency(totalA);
+        document.getElementById('total-b-summary').innerText = formatINRCurrency(totalB);
+        
+        document.getElementById('net-amount').innerText = formatINRCurrency(netAmount);
+        document.getElementById('received-amount').innerText = formatINRCurrency(netAmount);
+        document.getElementById('pay-rupees').innerText = formatINRCurrency(netAmount);
+        
+        document.getElementById('amount-words').innerText = numberToWords(netAmount);
+    }
+
+    window.onload = function() {
+        const today = new Date();
+        const dd = today.getDate().toString().padStart(2, '0');
+        const mm = (today.getMonth() + 1).toString().padStart(2, '0');
+        const yyyy = today.getFullYear();
+        const formattedDate = dd + '/' + mm + '/' + yyyy;
+        
+        document.querySelectorAll('.auto-date').forEach(el => {
+            el.innerText = formattedDate;
+        });
+
+        const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+        const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+
+        document.getElementById('date-start-dd').innerText = '01';
+        document.getElementById('date-start-mm').innerText = mm;
+        document.getElementById('date-start-yyyy').innerText = yyyy;
+
+        document.getElementById('date-end-dd').innerText = lastDay.getDate().toString().padStart(2, '0');
+        document.getElementById('date-end-mm').innerText = mm;
+        document.getElementById('date-end-yyyy').innerText = yyyy;
+
+        document.querySelectorAll('.calc-a, .calc-b').forEach(el => {
+            el.addEventListener('input', updateCalculations);
+            el.addEventListener('blur', function() {
+                if (this.innerText.trim() !== '') {
+                    this.innerText = formatINRCurrency(parseINRCurrency(this.innerText));
+                }
+            });
+        });
+    };
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && e.target.hasAttribute('contenteditable')) {
+            e.preventDefault();
+        }
+    });
+
+    function downloadPDF() {
+        const element = document.getElementById('form-document');
+        const opt = {
+            margin:       0,
+            filename:     'Allowance_Form.pdf',
+            image:        { type: 'jpeg', quality: 1 },
+            html2canvas:  { scale: 4, useCORS: true, letterRendering: true, scrollY: 0 },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TA Bill - Exact Replica</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+    :root {
+        --ink-black: #000;
+        --print-red: #d32f2f;
+        --border-color: #000;
+    }
+    
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        background-color: #525659;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        margin: 0;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        color: var(--ink-black);
+    }
+
+    .page {
+        background: white;
+        width: 297mm;
+        height: 210mm; 
+        padding: 10mm 15mm; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        position: relative;
+        overflow: hidden; 
+        margin-bottom: 20px;
+    }
+
+    @media print {
+        body { background-color: transparent; padding: 0; }
+        .page { box-shadow: none; padding: 10mm 15mm; height: 210mm; page-break-after: always; margin-bottom: 0; }
+        .page:last-child { page-break-after: auto; }
+        .no-print { display: none !important; }
+        .editable { background-color: transparent !important; }
+    }
+
+    .editable {
+        font-family: Arial, Helvetica, sans-serif !important;
+        outline: none;
+        cursor: text;
+        transition: background-color 0.2s;
+        color: #000;
+        white-space: pre-wrap;
+    }
+    .editable:hover, .editable:focus { background-color: rgba(173, 216, 230, 0.4); }
+
+    .red-text { color: var(--print-red); }
+
+    .flex-row { display: flex; align-items: flex-end; }
+    .fill-line { display: flex; flex-grow: 1; align-items: flex-end; }
+    .dots { flex-grow: 1; border-bottom: 1.5px dotted var(--border-color); margin: 0 4px; margin-bottom: 3px; min-width: 20px; text-align: center; }
+    .dots.red-dots { border-bottom-color: var(--print-red); }
+
+    .bracket {
+        font-size: 40px;
+        font-family: Arial, sans-serif;
+        font-weight: 300;
+        margin: 0 5px;
+        display: flex;
+        align-items: center;
+    }
+
+    table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid var(--border-color);
+        margin-top: 5px;
+        table-layout: fixed;
+    }
+    table.data-table th, table.data-table td {
+        border: 1px solid var(--border-color);
+        padding: 4px;
+        font-size: 11px;
+        text-align: center;
+        vertical-align: middle;
+        line-height: 1.2;
+    }
+    table.data-table th { font-weight: normal; }
+
+    table.data-table tr.data-row td {
+        border-top: none;
+        border-bottom: none;
+        height: 25px;
+        vertical-align: top;
+    }
+
+    .cert-list {
+        list-style-type: decimal;
+        padding-left: 20px;
+        margin: 0;
+        line-height: 1.6;
+    }
+    .cert-list li { margin-bottom: 8px; }
+
+</style>
+</head>
+<body>
+
+<div class="no-print" style="margin-bottom: 15px; display: flex; gap: 10px;">
+    <a href="index.html" style="padding: 10px 20px; font-size: 15px; font-weight: bold; cursor: pointer; background-color: #555; color: white; border: none; border-radius: 4px; font-family: sans-serif; text-decoration: none; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+        ← Back to Home
+    </a>
+    <button onclick="downloadPDF()" style="padding: 10px 20px; font-size: 15px; font-weight: bold; cursor: pointer; background-color: #d32f2f; color: white; border: none; border-radius: 4px; font-family: sans-serif; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+        ↓ Download as High-Quality PDF
+    </button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page-1">
+    
+    <div style="text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 15px;">
+        Kerala Legislative Assembly Members' Travelling and Daily Allowance Bill
+    </div>
+
+    <div style="display: flex; justify-content: space-between; font-size: 13px;">
+        <!-- Left Block -->
+        <div style="width: 32%;">
+            <div class="flex-row" style="margin-bottom: 15px;">
+                <span style="margin-right: 5px;">Name</span><span class="dots editable" contenteditable="true"></span>
+            </div>
+            <div style="display: flex; align-items: center;">
+                <div style="line-height: 1.5;">Treasury from which<br>payment is desired</div>
+                <div class="bracket">}</div>
+                <div style="line-height: 1.5;">
+                    Sub Treasury, Legislature Complex,<br>Thiruvananthapuram
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle Block -->
+        <div style="width: 40%;">
+            <div class="flex-row" style="margin-bottom: 15px;">
+                <span style="margin-right: 5px;">Constituency</span><span class="dots editable" contenteditable="true"></span>
+            </div>
+            <div style="display: flex; align-items: center;">
+                <div style="font-weight: bold;">Head of Service</div>
+                <div class="bracket">}</div>
+                <div class="red-text" style="line-height: 1.5;">
+                    2011-02 State Union Territory Legislatures<br>
+                    101 Legislative Assembly-99<br>
+                    04 Travel Expenses (Voted)
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Block -->
+        <div style="width: 25%; font-size: 12px; line-height: 1.5;">
+            <div class="flex-row red-text" style="margin-bottom: 5px;">
+                Bill No.<span class="dots red-dots editable" contenteditable="true"></span>
+            </div>
+            <div class="red-text" style="border: 1px solid var(--print-red); padding: 3px 5px; margin-bottom: 5px; text-align: center;">
+                DDO Code : 0109 67F 002
+            </div>
+            <div class="red-text" style="border: 1px solid var(--print-red); padding: 3px 5px; margin-bottom: 10px;">
+                SDO Code : <span class="editable" contenteditable="true" style="display: inline-block; width: 60%;"></span>
+            </div>
+            <div class="flex-row" style="margin-bottom: 5px;">
+                Month of claim<span class="dots editable" contenteditable="true"></span>
+            </div>
+            <div class="flex-row" style="margin-bottom: 5px;">
+                Voucher No.<span class="dots editable" contenteditable="true"></span>
+            </div>
+            <div class="flex-row">
+                List of Payment<span class="dots editable" contenteditable="true"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex-row" style="margin-top: 15px; margin-bottom: 10px;">
+        Received for the period from<span class="dots editable" contenteditable="true" style="max-width: 150px;"></span> to <span class="dots editable" contenteditable="true" style="max-width: 150px;"></span>
+    </div>
+
+    <div style="border-top: 2px dashed var(--border-color); width: 100%; margin-bottom: 10px;"></div>
+
+    <div style="text-align: center; font-weight: bold; font-size: 12px; margin-bottom: 5px;">ABSTRACT OF THE BILL</div>
+
+    <table class="data-table">
+        <colgroup>
+            <col style="width: 6%;"> <!-- Date -->
+            <col style="width: 10%;"> <!-- Place -->
+            <col style="width: 7%;"> <!-- Hour of Dept -->
+            <col style="width: 8%;"> <!-- Date/Hour Arrv -->
+            <col style="width: 10%;"> <!-- Place -->
+            <col style="width: 13%;"> <!-- Purpose -->
+            <col style="width: 8%;"> <!-- Distance -->
+            <col style="width: 6%;"> <!-- Rate -->
+            <col style="width: 6%;"> <!-- Fares -->
+            <col style="width: 8%;"> <!-- Incidental -->
+            <col style="width: 6%;"> <!-- DA -->
+            <col style="width: 6%;"> <!-- Total -->
+            <col style="width: 6%;"> <!-- Remarks -->
+        </colgroup>
+        <tr>
+            <th colspan="3">From</th>
+            <th colspan="2">To</th>
+            <th rowspan="2">Purpose of each visit<br>specifying the date<br>and nature of the<br>meeting</th>
+            <th colspan="6">Allowance claimed</th>
+            <th rowspan="2">Remarks</th>
+        </tr>
+        <tr>
+            <th>Date</th>
+            <th>Place</th>
+            <th>Hour of<br>Departure</th>
+            <th>Date and<br>hour of<br>arrival</th>
+            <th>Place</th>
+            <th>Distance<br>travelled by<br>Road/Boat<br>or Rail</th>
+            <th>Rate of<br>mileage<br>claimed<br>(per km.)</th>
+            <th>Fares by<br>Railway</th>
+            <th>Incidental<br>charges for<br>distance<br>covered by<br>train</th>
+            <th>Daily<br>allowance</th>
+            <th>Total of<br>the<br>allowance<br>claimed in<br>each line</th>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border-color);">
+            <th></th><th></th><th></th><th></th><th></th><th></th>
+            <th>Kms.</th><th>₹</th><th>₹</th><th>₹</th><th>₹</th><th>₹</th><th></th>
+        </tr>
+        
+        <script>
+            for(let i=0; i<10; i++) {
+                document.write('<tr class="data-row">');
+                document.write('<td class="editable" contenteditable="true"></td>');
+                document.write('<td class="editable" contenteditable="true"></td>');
+                document.write('<td class="editable" contenteditable="true"></td>');
+                document.write('<td class="editable" contenteditable="true"></td>');
+                document.write('<td class="editable" contenteditable="true"></td>');
+                document.write('<td class="editable" contenteditable="true" style="text-align: left;"></td>');
+                document.write('<td class="editable" contenteditable="true"></td>');
+                document.write('<td class="editable" contenteditable="true"></td>');
+                document.write('<td class="editable calc-sum" contenteditable="true"></td>');
+                document.write('<td class="editable calc-sum" contenteditable="true"></td>');
+                document.write('<td class="editable calc-sum" contenteditable="true"></td>');
+                document.write('<td class="editable calc-total" contenteditable="true"></td>');
+                document.write('<td class="editable" contenteditable="true"></td>');
+                document.write('</tr>');
+            }
+        </script>
+        
+        <tr style="height: 25px;">
+            <td colspan="10" style="border: none; border-right: 1px solid var(--border-color);"></td>
+            <td style="text-align: center; font-weight: bold; border: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">TOTAL</td>
+            <td id="grand-total" class="editable" contenteditable="true" style="font-weight: bold; border: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);"></td>
+            <td style="border: none; border-left: 1px solid var(--border-color);"></td>
+        </tr>
+    </table>
+
+    <div style="margin-top: 15px; font-size: 13px;">
+        <div class="flex-row red-text" style="margin-bottom: 15px;">
+            Net amount payable (in words) : ₹<span id="amount-words" class="dots red-dots editable" contenteditable="true"></span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 15px;">
+            <div class="fill-line red-text" style="width: 70%;">
+                Contents received. Please pay the amount to TSB A/c No.<span class="dots red-dots editable" contenteditable="true"></span>
+            </div>
+            <div style="width: 25%; text-align: left;">
+                Whose signature is attested
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between;">
+            <!-- Left part -->
+            <div style="width: 70%; display: flex; flex-direction: column; justify-content: space-between;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <div style="width: 40%;">Station : Thiruvananthapuram</div>
+                    <div class="fill-line" style="width: 40%;">Signature<span class="dots editable" contenteditable="true"></span></div>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <div class="fill-line" style="width: 40%;">Date<span class="dots editable" contenteditable="true"></span></div>
+                    <div class="fill-line" style="width: 40%;">Signature<span class="dots editable" contenteditable="true"></span></div>
+                </div>
+                <div style="margin-top: 15px; font-size: 10px;">
+                    KNPP. 635/2022.
+                </div>
+            </div>
+
+            <!-- Right part -->
+            <div style="width: 25%; display: flex; flex-direction: column; align-items: center;">
+                <div style="border: 1px solid var(--border-color); padding: 8px; width: 110px; text-align: center; font-size: 11px; margin-bottom: 25px;">
+                    Stamp when<br>claim exceeds<br>₹ 5,000
+                </div>
+                <div style="text-align: center;">Signature</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page-2">
+    <div style="text-align: center; margin-bottom: 15px; font-size: 14px;">2</div>
+
+    <ul class="cert-list">
+        <li>
+            Certified that I have not claimed T.A. for attending any meeting of the Assembly or any Committee within four days before or after the date of the meeting of the Assembly or Committee to which this claim relates.
+        </li>
+        <li style="display: flex; align-items: flex-end;">
+            Certified that I have attended a meeting of<span class="dots editable" contenteditable="true" style="width: 300px; flex-grow: 0;"></span>Committee on<span class="dots editable" contenteditable="true" style="width: 200px; flex-grow: 0;"></span>and claimed only the D. A. or T. A. admissible<br>under the rules.
+        </li>
+        <li>
+            Certified that I have not drawn any T. A. or D. A. from Government in respect of the days of journeys or halts for which allowance has been claimed in this bill.
+        </li>
+        <li>
+            Certified that the journeys for which first class railway fare has been claimed have been performed in first class by train.
+        </li>
+        <li>
+            Certified that I have travelled by special conveyance for the journeys for which T. A. for Special Conveyance is claimed in this bill.
+        </li>
+    </ul>
+
+    <div style="margin-top: 15px; margin-bottom: 25px; font-size: 13px; font-style: italic;">
+        Note :—Certificates which are appropriate may be retained and others cancelled.
+    </div>
+
+    <div style="text-align: right; padding-right: 50px; margin-bottom: 25px; font-style: italic;">
+        Signature of Member
+    </div>
+
+    <!-- Solid Red dividing line -->
+    <div style="border-top: 1px solid var(--print-red); width: calc(100% + 30mm); margin-left: -15mm; margin-bottom: 25px;"></div>
+
+    <div style="display: flex; justify-content: space-between; position: relative;">
+        
+        <!-- Left Audit -->
+        <div style="width: 48%; border-right: 1px solid var(--border-color); padding-right: 20px;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-top: 1px solid var(--border-color);">
+                <tr>
+                    <td style="width: 50%; border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color);"></td>
+                    <td style="width: 10%; text-align: center; border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color);">₹</td>
+                    <td style="border-bottom: 1px solid var(--border-color);"></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px; border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color);">Budget grant</td>
+                    <td style="border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color);"></td>
+                    <td style="border-bottom: 1px solid var(--border-color);" class="editable" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px; border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color);">Expenditure including this bill</td>
+                    <td style="border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color);"></td>
+                    <td style="border-bottom: 1px solid var(--border-color);" class="editable" contenteditable="true"></td>
+                </tr>
+                <tr>
+                    <td style="padding: 5px; border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color);">Balance</td>
+                    <td style="border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color);"></td>
+                    <td style="border-bottom: 1px solid var(--border-color);" class="editable" contenteditable="true"></td>
+                </tr>
+            </table>
+
+            <div class="flex-row red-text" style="margin-bottom: 30px;">
+                Passed for Rupees<span class="dots red-dots editable" contenteditable="true"></span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 40px;">
+                <div style="line-height: 1.5;">
+                    Legislature Secretariat,<br>
+                    Thiruvananthapuram.<br>
+                    <div class="flex-row" style="margin-top: 5px;">Dated<span class="dots editable" contenteditable="true"></span></div>
+                </div>
+                <div style="line-height: 1.5; text-align: center;">
+                    Secretary,<br>
+                    Legislative Assembly.
+                </div>
+            </div>
+
+            <div class="flex-row" style="padding-left: 20px;">
+                Pay Rupees (in words)<span class="dots editable" contenteditable="true"></span>
+            </div>
+
+            <!-- Vertical Red Text -->
+            <div class="red-text" style="position: absolute; left: -10mm; bottom: 30mm; transform: rotate(-90deg); transform-origin: left bottom; font-size: 13px;">
+                (Below ₹<span class="dots red-dots editable" contenteditable="true" style="width: 100px; display: inline-block;"></span>
+            </div>
+        </div>
+
+        <!-- Right Audit -->
+        <div style="width: 48%; padding-left: 20px;">
+            <div style="text-align: right; font-weight: bold; margin-bottom: 20px; margin-right: 60px;">
+                (for use in the Audit office)
+            </div>
+
+            <div class="flex-row" style="margin-bottom: 15px;">
+                <div class="fill-line" style="width: 45%;">No.<span class="dots editable" contenteditable="true"></span></div>
+                <div class="fill-line" style="width: 45%;">Dated<span class="dots editable" contenteditable="true"></span></div>
+            </div>
+
+            <div style="line-height: 2;">
+                <div class="flex-row">
+                    <span style="width: 120px;">Major Head</span><span class="dots editable" contenteditable="true"></span>
+                </div>
+                <div class="flex-row">
+                    <span style="width: 120px;">Minor Head</span><span class="dots editable" contenteditable="true"></span>
+                </div>
+                <div class="flex-row">
+                    <span style="width: 120px;">Detailed Head</span><span class="dots editable" contenteditable="true"></span>
+                </div>
+                <div class="flex-row" style="margin-bottom: 15px;">
+                    <span style="width: 120px;">Treasury</span><span class="dots editable" contenteditable="true"></span>
+                </div>
+            </div>
+
+            <div class="flex-row" style="margin-bottom: 15px;">
+                Payable at<span class="dots editable" contenteditable="true"></span>Treasury.
+            </div>
+            
+            <div class="flex-row" style="margin-bottom: 30px;">
+                Passed for Rupees (<span class="dots editable" contenteditable="true"></span>)
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+                <div style="line-height: 1.5;">
+                    Office of the Accountant General,<br>
+                    Thiruvananthapuram.<br><br>
+                    <div class="flex-row">Dated<span class="dots editable" contenteditable="true"></span></div>
+                </div>
+                <div style="line-height: 2.5; width: 40%;">
+                    <div class="flex-row">Admitted<span class="dots editable" contenteditable="true"></span></div>
+                    <div class="flex-row">Objected<span class="dots editable" contenteditable="true"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="border-top: 1px dotted var(--border-color); width: 100%; margin-top: 30px; margin-bottom: 15px;"></div>
+    
+    <div style="font-weight: bold; margin-bottom: 30px;">Examined</div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div style="text-align: center;">Accountant.</div>
+        <div style="text-align: center;">Officer-in-Charge.</div>
+        <div style="text-align: center;">Auditor.</div>
+        <div style="text-align: center;">Section Officer.</div>
+        <div style="text-align: center; line-height: 1.2;">Asst. Accountant General/<br>Accounts Officer.</div>
+    </div>
+</div>
+
+<script>
+    function parseINRCurrency(str) {
+        if (!str) return 0;
+        return parseInt(str.replace(/,/g, '').replace(/[^0-9]/g, '')) || 0;
+    }
+
+    function formatINRCurrency(num) {
+        if (num === 0) return '0';
+        return num.toLocaleString('en-IN');
+    }
+
+    function getWords(numPart) {
+        var a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+        var b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+        var num = Number(numPart);
+        if (num < 20) return a[num];
+        var tens = Math.floor(num / 10);
+        var ones = num % 10;
+        return b[tens] + (ones ? ' ' + a[ones] : '');
+    }
+
+    function numberToWords(num) {
+        if (num === 0) return 'Zero Only';
+        if ((num = num.toString()).length > 9) return 'Amount too large';
+        var n = ('000000000' + num).substr(-9).match(/^(\d{2})(\d{2})(\d{2})(\d{1})(\d{2})$/);
+        if (!n) return ''; 
+        var str = '';
+        if (n[1] != 0) str += getWords(n[1]) + ' Crore ';
+        if (n[2] != 0) str += getWords(n[2]) + ' Lakh ';
+        if (n[3] != 0) str += getWords(n[3]) + ' Thousand ';
+        if (n[4] != 0) str += getWords(n[4]) + ' Hundred ';
+        if (n[5] != 0) str += (str != '' ? 'and ' : '') + getWords(n[5]) + ' ';
+        return str.trim() + ' Only';
+    }
+
+    function updateCalculations() {
+        let grandTotal = 0;
+        let hasAnyEntry = false;
+
+        const rows = document.querySelectorAll('.data-table tr.data-row');
+        
+        rows.forEach(row => {
+            const sumCells = row.querySelectorAll('.calc-sum');
+            const totalCell = row.querySelector('.calc-total');
+            
+            if (sumCells.length > 0 && totalCell) {
+                let rowSum = 0;
+                let rowHasEntry = false;
+                
+                sumCells.forEach(cell => {
+                    let val = parseINRCurrency(cell.innerText);
+                    if (cell.innerText.trim() !== '') {
+                        rowHasEntry = true;
+                        hasAnyEntry = true;
+                    }
+                    rowSum += val;
+                });
+                
+                if (rowHasEntry) {
+                    totalCell.innerText = formatINRCurrency(rowSum);
+                    grandTotal += rowSum;
+                } else {
+                    totalCell.innerText = '';
+                }
+            }
+        });
+
+        if (hasAnyEntry) {
+            document.getElementById('grand-total').innerText = formatINRCurrency(grandTotal);
+            document.getElementById('amount-words').innerText = numberToWords(grandTotal);
+        } else {
+            document.getElementById('grand-total').innerText = '';
+            document.getElementById('amount-words').innerText = '';
+        }
+    }
+
+    window.onload = function() {
+        document.querySelectorAll('.calc-sum').forEach(el => {
+            el.addEventListener('input', updateCalculations);
+            el.addEventListener('blur', function() {
+                if (this.innerText.trim() !== '') {
+                    this.innerText = formatINRCurrency(parseINRCurrency(this.innerText));
+                }
+            });
+        });
+    };
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && e.target.hasAttribute('contenteditable')) {
+            e.preventDefault();
+        }
+    });
+
+    function downloadPDF() {
+        const element = document.createElement('div');
+        element.appendChild(document.getElementById('page-1').cloneNode(true));
+        element.appendChild(document.getElementById('page-2').cloneNode(true));
+        
+        const opt = {
+            margin:       0,
+            filename:     'TA_Bill.pdf',
+            image:        { type: 'jpeg', quality: 1 },
+            html2canvas:  { scale: 4, useCORS: true, letterRendering: true, scrollY: 0 },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+        };
+        
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+</body>
+</html>
